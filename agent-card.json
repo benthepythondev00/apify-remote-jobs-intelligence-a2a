@@ -1,0 +1,92 @@
+{
+  "name": "💼 RemoteOK Jobs Scraper - Remote Roles with Salaries",
+  "description": "Returns the newest remote jobs on RemoteOK, about 100 at a time: title, company, location, skill tags, salary range, posting date, job page and apply link, with clean text. Filter by skill tag, company or location. For several job boards in one run, use Remote Jobs Aggregator.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-remote-jobs-intelligence-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.16",
+  "documentationUrl": "https://apify.com/benthepythondev/remote-jobs-intelligence",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "remoteok.search_jobs",
+      "name": "Search the newest RemoteOK remote jobs with salaries and apply links",
+      "description": "Run the RemoteOK Remote Jobs Intelligence Apify Actor and return one row per RemoteOK job with 13 fields: id, slug, position, company, company_logo, location, tags, description, salary_min, salary_max, date, url and apply_url. Maps directly to the Actor input schema: tags (up to 50 RemoteOK job tags, exact case-insensitive match), company (case-insensitive partial match), location (case-insensitive partial match on RemoteOK labels such as US Only, Europe or Worldwide) and maxResults (1 to 500, default 100; the feed holds its newest 100 or so jobs). salary_min and salary_max are annual USD figures published by RemoteOK, 0 when no salary is shown. No RemoteOK key is needed; running the Actor requires an Apify token on the server.",
+      "tags": [
+        "remoteok",
+        "remote-jobs",
+        "job-board",
+        "job-search",
+        "hiring",
+        "salaries",
+        "salary",
+        "apply-links",
+        "apify"
+      ],
+      "examples": [
+        "Search RemoteOK for devops jobs",
+        "Find remote programming jobs at CrowdStrike, limit 5",
+        "Show worldwide remote jobs on RemoteOK",
+        "{\"tags\": [\"devops\"], \"location\": \"US Only\", \"maxResults\": 20}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "remoteok.jobs_summary",
+      "name": "Summarize RemoteOK remote jobs by salary, tag, company and location",
+      "description": "Run the same RemoteOK Remote Jobs Intelligence request and return deterministic findings computed only from the returned rows: job count, distinct company count, rows with a published salary, annual USD salary statistics (jobs with salary, lowest min, highest max, mean min, mean max, median min, median max), counts by RemoteOK tag and location, top tags and top companies, description coverage, apply link and logo coverage, missing location count, newest and oldest posting date and a first-job digest. No figure is estimated or invented; rows with salary_min and salary_max at 0 are left out of salary statistics.",
+      "tags": [
+        "remoteok",
+        "remote-jobs-summary",
+        "salary-statistics",
+        "job-market",
+        "hiring-trends",
+        "companies",
+        "locations",
+        "analysis",
+        "apify"
+      ],
+      "examples": [
+        "Summarize RemoteOK salary coverage for devops jobs",
+        "Breakdown of top tags, companies and locations for programming jobs on RemoteOK",
+        "{\"skill\": \"remoteok.jobs_summary\", \"tags\": [\"programming\"], \"maxResults\": 100}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-IKU56QRwgSn1UJuQn-SWHKRls53W-Gemini_Generated_Image_7ivq5p7ivq5p7ivq.jpeg"
+}

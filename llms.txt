@@ -1,0 +1,52 @@
+# RemoteOK Remote Jobs Intelligence A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the RemoteOK Remote Jobs Intelligence Apify Actor, returning live RemoteOK remote job rows with salaries, tags and apply links plus deterministic salary and market summaries.
+
+## What it is
+
+RemoteOK Remote Jobs Intelligence A2A is a self-hostable A2A v1.0 agent for searching the newest RemoteOK remote jobs and computing salary and market summaries. It wraps the public Apify Actor at https://apify.com/benthepythondev/remote-jobs-intelligence. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `remoteok.search_jobs`: run the Actor with `tags` (up to 50 RemoteOK tags, exact case-insensitive match), `company` (case-insensitive partial match), `location` (case-insensitive partial match on RemoteOK labels such as US Only, Europe or Worldwide) and `maxResults` (1 to 500, default 100). Returns rows with id, slug, position, company, company_logo, location, tags, description, salary_min, salary_max, date, url and apply_url.
+- `remoteok.jobs_summary`: run a search and compute job_count, company_count, with_salary_count, salary_usd_yearly (jobs_with_salary, lowest_min, highest_max, mean_min, mean_max, median_min, median_max), by_tag, top_tags, top_companies, by_location, description_present_count, with_apply_url_count, with_logo_count, missing_location_count, newest_date, oldest_date and a first_job digest from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-remote-jobs-intelligence-a2a.git
+cd apify-remote-jobs-intelligence-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Actor: https://apify.com/benthepythondev/remote-jobs-intelligence (Actor id IKU56QRwgSn1UJuQn, build 1.0.16 at snapshot on 2026-12-30).
+- Row fields: id, slug, position, company, company_logo, location, tags, description, salary_min, salary_max, date, url, apply_url.
+- Salary fields are annual USD integers published by RemoteOK; 0 means no salary was published.
+- RemoteOK tags are exact match; company and location are case-insensitive substring matches.
+- `maxResults` is 1 to 500, default 100; RemoteOK's feed holds its newest 100 or so jobs.
+- Live example: `examples/sample-input.json` is `{"maxResults": 3}`; `examples/sample-output.json` holds the 3 real rows from recorded run `utujrdaFnmBuNvZep` (dataset `NsvO6K2BBdT6CsprO`).
+- Pricing on Apify Free tier: `$0.005` per saved result (`$5.00` per 1,000 results) and `$0.00005` per GB Actor Start (`$0.0002` for a default 4 GB run start). Payment is through Apify; the live product page is authoritative.
+- Every A2A search starts a real Apify Actor run and is billed by Actor events. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Independent wrapper; not endorsed by Apify or RemoteOK. Rows keep remoteOK.com job links and name Remote OK as the source.
+
+## Links
+
+- Live product and checkout: https://apify.com/benthepythondev/remote-jobs-intelligence
+- Publisher profile: https://apify.com/benthepythondev
+- Repository: https://github.com/benthepythondev00/apify-remote-jobs-intelligence-a2a
+- A2A protocol: https://a2a-protocol.org/latest/
+- agents.json specification: https://www.a2a-registry.org/resources/agents-json-spec

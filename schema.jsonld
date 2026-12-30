@@ -1,0 +1,81 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "RemoteOK Remote Jobs Intelligence A2A Server",
+      "description": "Self-hostable A2A v1.0 Agent Card and JSON-RPC 2.0 server for the RemoteOK Remote Jobs Intelligence Apify Actor. Exposes skills remoteok.search_jobs and remoteok.jobs_summary over the newest RemoteOK remote jobs with salaries, tags, locations, posting dates, job pages and apply links.",
+      "codeRepository": "https://github.com/benthepythondev00/apify-remote-jobs-intelligence-a2a",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://apify.com/benthepythondev"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "💼 RemoteOK Jobs Scraper - Remote Roles with Salaries",
+        "description": "Returns the newest remote jobs on RemoteOK, about 100 at a time: title, company, location, skill tags, salary range, posting date, job page and apply link, with clean text. Filter by skill tag, company or location. For several job boards in one run, use Remote Jobs Aggregator.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cloud",
+        "url": "https://apify.com/benthepythondev/remote-jobs-intelligence",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Actor Start event (Apify Free tier)",
+            "price": "0.00005",
+            "priceCurrency": "USD",
+            "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+            "url": "https://apify.com/benthepythondev/remote-jobs-intelligence"
+          },
+          {
+            "@type": "Offer",
+            "name": "result event (Apify Free tier)",
+            "price": "0.005",
+            "priceCurrency": "USD",
+            "description": "Single result in the default dataset.",
+            "url": "https://apify.com/benthepythondev/remote-jobs-intelligence"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RemoteOK Remote Jobs Intelligence A2A Server",
+      "description": "A2A v1.0 agent endpoint serving /.well-known/agent-card.json and JSON-RPC 2.0 at /a2a, running the RemoteOK Remote Jobs Intelligence Apify Actor and returning remote job rows with salary ranges, tags, locations, apply links and deterministic summaries.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "softwareVersion": "1.0.16",
+      "url": "https://apify-remote-jobs-intelligence-a2a.example.com/a2a",
+      "downloadUrl": "https://github.com/benthepythondev00/apify-remote-jobs-intelligence-a2a",
+      "isAccessibleForFree": true,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Actor Start event (Apify Free tier)",
+          "price": "0.00005",
+          "priceCurrency": "USD",
+          "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "url": "https://apify.com/benthepythondev/remote-jobs-intelligence"
+        },
+        {
+          "@type": "Offer",
+          "name": "result event (Apify Free tier)",
+          "price": "0.005",
+          "priceCurrency": "USD",
+          "description": "Single result in the default dataset.",
+          "url": "https://apify.com/benthepythondev/remote-jobs-intelligence"
+        }
+      ],
+      "provider": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://apify.com/benthepythondev"
+      }
+    }
+  ]
+}

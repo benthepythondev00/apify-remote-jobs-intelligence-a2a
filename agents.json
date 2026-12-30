@@ -1,0 +1,253 @@
+[
+  {
+    "name": "💼 RemoteOK Jobs Scraper - Remote Roles with Salaries",
+    "description": "Returns the newest remote jobs on RemoteOK, about 100 at a time: title, company, location, skill tags, salary range, posting date, job page and apply link, with clean text. Filter by skill tag, company or location. For several job boards in one run, use Remote Jobs Aggregator.",
+    "url": "https://apify-remote-jobs-intelligence-a2a.example.com/a2a",
+    "version": "1.0.16",
+    "capabilities": [
+      {
+        "name": "search_jobs",
+        "description": "Search the newest RemoteOK remote jobs through the RemoteOK Remote Jobs Intelligence Apify Actor and return rows with salary range, tags, location, posting date, job page and apply link.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "maxItems": 50,
+              "uniqueItems": true,
+              "default": [],
+              "description": "Filter by RemoteOK's own job tags, exact match (case-insensitive). Examples: devops, programming, marketing, product, customer support, sales, design, finance, digital nomad. Multiple values match jobs with any listed tag. Empty keeps every job."
+            },
+            "company": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "description": "Filter by company name, case-insensitive partial match, for example CrowdStrike. Empty keeps every company."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "description": "Filter by RemoteOK's location label, case-insensitive partial match, for example US Only, Europe or Worldwide. Empty keeps every location."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100,
+              "description": "Maximum jobs to return, 1 to 500, default 100. RemoteOK's feed holds its newest 100 or so jobs, so values above 100 return the available feed rows only."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One RemoteOK job row with fields id, slug, position, company, company_logo, location, tags, description, salary_min, salary_max, date, url and apply_url. salary_min and salary_max are annual USD integers published by RemoteOK; 0 means no salary was published. date is a UTC ISO 8601 timestamp. description keeps the first 1,000 characters of the posting HTML. url and apply_url point to the remoteOK.com job page."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "jobs_summary",
+        "description": "Summarize returned RemoteOK job rows by salary coverage and USD statistics, RemoteOK tags, companies, locations, description coverage, dates and missing fields.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "maxItems": 50,
+              "uniqueItems": true,
+              "default": [],
+              "description": "Filter by RemoteOK's own job tags, exact match (case-insensitive). Examples: devops, programming, marketing, product, customer support, sales, design, finance, digital nomad. Multiple values match jobs with any listed tag. Empty keeps every job."
+            },
+            "company": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "description": "Filter by company name, case-insensitive partial match, for example CrowdStrike. Empty keeps every company."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "description": "Filter by RemoteOK's location label, case-insensitive partial match, for example US Only, Europe or Worldwide. Empty keeps every location."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100,
+              "description": "Maximum jobs to return, 1 to 500, default 100. RemoteOK's feed holds its newest 100 or so jobs, so values above 100 return the available feed rows only."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "job_count": {
+                  "type": "integer"
+                },
+                "company_count": {
+                  "type": "integer"
+                },
+                "with_salary_count": {
+                  "type": "integer"
+                },
+                "salary_usd_yearly": {
+                  "type": "object",
+                  "properties": {
+                    "jobs_with_salary": {
+                      "type": "integer"
+                    },
+                    "lowest_min": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "highest_max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "mean_min": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "mean_max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "median_min": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "median_max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "by_tag": {
+                  "type": "object"
+                },
+                "top_tags": {
+                  "type": "object"
+                },
+                "top_companies": {
+                  "type": "object"
+                },
+                "by_location": {
+                  "type": "object"
+                },
+                "description_present_count": {
+                  "type": "integer"
+                },
+                "with_apply_url_count": {
+                  "type": "integer"
+                },
+                "with_logo_count": {
+                  "type": "integer"
+                },
+                "missing_location_count": {
+                  "type": "integer"
+                },
+                "newest_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "oldest_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "first_job": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-IKU56QRwgSn1UJuQn-SWHKRls53W-Gemini_Generated_Image_7ivq5p7ivq5p7ivq.jpeg",
+    "agent_card_url": "https://apify-remote-jobs-intelligence-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/remote-jobs-intelligence"
+  }
+]
